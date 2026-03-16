@@ -1,0 +1,365 @@
+这是为您生成的个人主页HTML代码，一个为中英文简历设计、可直接部署在GitHub Pages上的静态页面。它包含了您指定的所有模块，并实现了中英双语一键切换功能。
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杨宇彤 · 个人主页</title>
+    <!-- 使用简单柔和的风格，适合学术/求职 -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .card {
+            max-width: 950px;
+            width: 100%;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* 头部渐变 */
+        .header-gradient {
+            height: 12px;
+            background: linear-gradient(90deg, #2b6c94, #4f9e9e, #b6d7a8);
+        }
+
+        .content {
+            padding: 2.5rem 2.5rem 2rem;
+        }
+
+        /* 语言切换按钮 */
+        .lang-switch {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1.8rem;
+        }
+
+        .lang-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            letter-spacing: 0.3px;
+        }
+
+        .lang-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .lang-btn.active {
+            background: #1e3c5c;
+            color: white;
+        }
+
+        .lang-btn:first-child {
+            border-radius: 40px 0 0 40px;
+        }
+
+        .lang-btn:last-child {
+            border-radius: 0 40px 40px 0;
+        }
+
+        /* 名字和基础信息 */
+        .name-title {
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eef2f6;
+            padding-bottom: 1.5rem;
+        }
+
+        .name {
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-top: 0.4rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+        }
+
+        .subhead-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .subhead-item i {
+            font-style: normal;
+            color: #2b6c94;
+            font-weight: 500;
+        }
+
+        .divider {
+            width: 4px;
+            height: 4px;
+            background: #cbd5e1;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 8px;
+        }
+
+        /* 联系方式卡片 */
+        .contact-row {
+            background: #f1f6fc;
+            border-radius: 60px;
+            padding: 0.8rem 1.8rem;
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.8rem;
+            margin-top: 1rem;
+            border: 1px solid #dbe8f2;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1e405e;
+            font-size: 0.98rem;
+        }
+
+        .contact-icon {
+            font-size: 1.2rem;
+        }
+
+        /* 模块通用 */
+        .section {
+            margin: 2.2rem 0 2.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0f2a40;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.3rem;
+            border-left: 6px solid #3a7ca5;
+            padding-left: 1rem;
+        }
+
+        .section-title span {
+            background: #e9f0f9;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #1e4b6e;
+            font-weight: 500;
+        }
+
+        /* 个人简介 */
+        .bio-text {
+            font-size: 1.08rem;
+            line-height: 1.6;
+            color: #2d3c4c;
+            background: #fafdff;
+            padding: 1.5rem 2rem;
+            border-radius: 24px;
+            border: 1px solid #e2edf5;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        /* 技能网格 */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-tag {
+            background: white;
+            border: 1.5px solid #cde1ef;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #1e3f5c;
+            font-size: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            transition: all 0.15s;
+        }
+
+        .skill-tag:hover {
+            background: #e1f0fa;
+            border-color: #6797b9;
+        }
+
+        /* 教育经历 */
+        .edu-item {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            background: #f9fcff;
+            padding: 1.5rem 2rem;
+            border-radius: 24px;
+            border: 1px solid #e2ebf3;
+        }
+
+        .edu-left {
+            min-width: 150px;
+            font-weight: 600;
+            color: #1f4a6e;
+            font-size: 1.1rem;
+        }
+
+        .edu-right {
+            flex: 1;
+        }
+
+        .edu-school {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0f2c41;
+            margin-bottom: 0.3rem;
+        }
+
+        .edu-major {
+            font-size: 1.1rem;
+            color: #335e7c;
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .edu-course {
+            color: #495e70;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem 1.5rem;
+        }
+
+        .course-badge {
+            background: #e2ebf3;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* 最后更新 */
+        .last-updated {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #6f7d8c;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .update-badge {
+            background: #eaf1f9;
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            color: #1e4e72;
+            font-weight: 500;
+        }
+
+        /* 中英文切换隐藏类 */
+        .lang-zh, .lang-en {
+            transition: opacity 0.1s;
+        }
+
+        /* 简单响应式 */
+        @media (max-width: 600px) {
+            .content {
+                padding: 1.8rem 1.2rem;
+            }
+            .name {
+                font-size: 2.2rem;
+            }
+            .contact-row {
+                border-radius: 30px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="header-gradient"></div>
+    <div class="content">
+        <!-- 语言切换按钮组 -->
+        <div class="lang-switch">
+            <button id="btn-zh" class="lang-btn active">中文</button>
+            <button id="btn-en" class="lang-btn">English</button>
+        </div>
+
+        <!-- 中文内容块 (默认显示) -->
+        <div id="content-zh" class="lang-zh">
+            <!-- 姓名 + 基本信息 -->
+            <div class="name-title">
+                <div class="name">杨宇彤</div>
+                <div class="subhead">
+                    <span class="subhead-item"><i>🏛️</i> 华东政法大学 商学院</span>
+                    <span class="divider"></span>
+                    <span class="subhead-item"><i>📚</i> 会计专业 (本科/研究生)</span>
+                    <span class="divider"></span>
+                    <span class="subhead-item"><i>🧭</i> 研究兴趣: 实证会计、数据分析、公司治理</span>
+                </div>
+                <!-- 联系方式独立卡片 -->
+                <div class="contact-row">
+                    <span class="contact-item"><span class="contact-icon">📧</span> 2959510338@qq.com</span>
+                    <span class="contact-item"><span class="contact-icon">📱</span> +86 188 8888 1234</span>
+                    <span class="contact-item"><span class="contact-icon">🌐</span> 上海 · 松江</span>
+                </div>
+            </div>
+
+            <!-- 个人简介 -->
+            <div class="section">
+                <div class="section-title">✨ 个人简介</div>
+                <div class="bio-text">
+                    华东政法大学商学院会计专业，具备严谨的财务与法律交叉学科背景。擅长运用Python、Stata进行财务数据分析与计量建模，对实证研究、公司治理有浓厚兴趣。做事细致，乐于协作，致力于用数据讲好商业故事。希望申请会计/财务方向的科研助理或分析类岗位，为团队提供扎实的研究支持。
+                </div>
+            </div>
+
+            <!-- 技能 -->
+            <div class="section">
+                <div class="section-title">⚙️ 技能 <span>硬技能 & 工具</span></div>
+                <div class="skills-grid">
+                    <span class="skill-tag">Python (Pandas, NumPy)</span>
+                    <span class="skill-tag">数据分析 / 可视化</span>
+                    <span class="skill-tag">计量/统计 (Stata, R)</span>
+                    <span class="skill-tag">财务建模 & 财务报表分析</span>
+                    <span class="skill-tag">学术写作 / 实证论文</span>
+                    <span class="skill-tag">LaTeX / Markdown</span>
+                    <span class="skill-tag">SQL (基础)</span>
+                    <span class="skill-tag">Excel 高级函数</span>
+                </div>
+            </div>
+
+            <!-- 教育经历/课程经历 -->
+            <div class="section">
+                <div class="section-title">📖 教育经历 & 核心
